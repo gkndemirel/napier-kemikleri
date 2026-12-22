@@ -3,7 +3,9 @@
 <title>Napier'in Kemikleri</title>
 <meta name="claude:search" content="Napier'in Kemikleri (Napier's Bones) için etkileşimli Türkçe simülasyon. Sayıları yazıp fildişi çubukları tepside dizersiniz, sürükleyerek yerlerini değiştirirsiniz; çarpma ve bölmeyi adım adım, çapraz toplamlar ve eldelerle izlersiniz. Bordo deri zemin üzerinde fildişi çubuklar. Kafes çarpımı, çarpım çubukları, hesap aracı.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-180.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#3f0f18"><meta name="apple-mobile-web-app-title" content="Napier">
+<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:light-dark(#6d1a27,#3f0f18);--deep:#2c0a11;--ink:#fff4e2;--soft:#f0cfc0;--bone:#f6ead0;--cut:#2b1a12;--gold:#ffc53d}
 :root[data-theme=light]{--bg:#6d1a27}:root[data-theme=dark]{--bg:#3f0f18}
@@ -64,6 +66,7 @@ footer h2{margin-bottom:8px}
 <section><h2>Çubuk</h2><p>Her çubuk, tepesindeki rakamın 1'den 9'a katlarını taşır. Çapraz çizginin üstü onlar, altı birler basamağıdır.</p></section>
 <section><h2>Çarpma</h2><p>Çarpanın her rakamı bir satır seçer. Aynı çapraz şeritteki iki rakam toplanır, 10'u aşarsa elde sola geçer.</p></section>
 <section><h2>Bölme</h2><p>Bölen çubuklarla dizilir. Her adımda eldeki sayıya sığan en büyük satır bulunup çıkarılır; satır numarası bölümün rakamıdır.</p></section>
+<p id="off" style="grid-column:1/-1;font-size:15px;color:var(--soft)" hidden>Çevrimdışı kullanıma hazır: bu sayfa artık internet olmadan da açılır.</p>
 </div></footer>
 <script>{
 const $=i=>document.getElementById(i),C=60,MAX=8
@@ -187,4 +190,8 @@ const ok=d=>d&&['mul','div'].includes(d.mode)&&[d.mul,d.div].every(p=>Array.isAr
 const start=d=>{let l;try{l=JSON.parse(localStorage.getItem('napier'))}catch{}
  const v=ok(d)?d:ok(l)?l:null;if(v)s={mode:v.mode,mul:v.mul,div:v.div,step:v.step|0};render()}
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data)
+if('serviceWorker' in navigator&&/^(https:\/\/[^/]+\.github\.io|http:\/\/(localhost|127\.0\.0\.1))/.test(location.origin)){
+ navigator.serviceWorker.register('sw.js').catch(()=>{})
+ navigator.serviceWorker.ready.then(()=>{$('off').hidden=false})
+}
 }</script></body></html>
