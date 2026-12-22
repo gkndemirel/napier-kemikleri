@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Napier'in Kemikleri</title>
+<meta name="claude:search" content="Napier'in Kemikleri (Napier's Bones) için etkileşimli Türkçe simülasyon. Sayıları yazıp fildişi çubukları tepside dizersiniz, sürükleyerek yerlerini değiştirirsiniz; çarpma ve bölmeyi adım adım, çapraz toplamlar ve eldelerle izlersiniz. Bordo deri zemin üzerinde fildişi çubuklar. Kafes çarpımı, çarpım çubukları, hesap aracı.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:light-dark(#6d1a27,#3f0f18);--deep:#2c0a11;--ink:#fff4e2;--soft:#f0cfc0;--bone:#f6ead0;--cut:#2b1a12;--gold:#ffc53d}
+:root[data-theme=light]{--bg:#6d1a27}:root[data-theme=dark]{--bg:#3f0f18}
+@media(prefers-color-scheme:light){:root:not([data-theme]){--bg:#6d1a27}}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--bg:#3f0f18}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans",Candara,sans-serif;font-variant-numeric:lining-nums tabular-nums}
+main,footer>div{max-width:1120px;margin:auto;padding:24px max(16px,3vw)}
+h1,h2{font-family:Alegreya,Georgia,serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:26px}p{margin:0}
+button,input{font:inherit;color:inherit;min-height:44px;border-radius:6px;border:1px solid #ffffff55;background:#0000}
+button{padding:0 14px;cursor:pointer}button:hover{background:#ffffff1c}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[aria-pressed=true],#next{background:var(--gold);color:var(--cut);border-color:var(--gold);font-weight:700}
+#next:hover{background:#ffd566}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;margin-bottom:18px}
+label{display:grid;font-size:15px;color:var(--soft);flex:1 1 110px;max-width:220px}
+input{width:100%;padding:0 12px;font-size:26px;font-weight:700;color:var(--ink);background:var(--deep)}
+#op{font-size:30px;line-height:44px}
+.work{display:grid;gap:20px;margin-top:18px}
+@media(min-width:680px){.work{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}.tray svg{max-height:max(420px,calc(100vh - 220px))}.side{position:sticky;top:12px}}
+.tray{background:var(--deep);border-radius:10px;padding:12px;box-shadow:inset 0 5px 0 #0006}
+.tray svg{display:block;width:100%;max-width:600px;margin:auto;user-select:none;-webkit-user-select:none}
+svg text{font-family:Alegreya,Georgia,serif;font-variant-numeric:lining-nums;fill:var(--cut);text-anchor:middle;dominant-baseline:central}
+.rod{cursor:grab;touch-action:pan-y}.rod:focus{outline:0}.rod:focus-visible .edge{stroke:var(--gold);stroke-width:4}
+.box{margin-top:12px}.box p{font-size:15px;color:var(--soft);margin-bottom:6px}
+.box .set{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.set button{background:var(--bone);color:var(--cut);font:700 22px Alegreya,Georgia,serif;padding:0;border:0;border-bottom:4px solid #c9b388}
+.set button:hover{background:#fff}
+.now{background:var(--bg);padding-block:10px}
+#say{font-size:21px;line-height:1.3;min-height:5.2em}#say b{color:var(--gold)}#say small{display:block;font-size:16px;color:var(--soft)}
+.now .row button{flex:1 1 auto}
+#sheet{margin-top:14px;background:var(--bone);color:var(--cut);padding:16px 20px;border-radius:4px;font:500 24px/1.4 Alegreya,Georgia,serif;font-variant-numeric:lining-nums tabular-nums;overflow-x:auto}
+#sheet div{display:flex;justify-content:space-between;gap:16px;white-space:nowrap}
+#sheet span{font:15px/2.2 "Alegreya Sans",sans-serif;color:#6b4a35}
+#sheet .on{color:#a3122c}#sheet .line{border-top:2px solid var(--cut)}#sheet .sum{font-size:34px;font-weight:700}
+footer{background:var(--deep)}footer>div{display:grid;gap:20px 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+footer h2{margin-bottom:8px}
+@media(max-width:679px){.now{position:sticky;bottom:0}#say{font-size:18px;min-height:3.8em}.side{display:contents}#sheet{margin:0}}
+</style></head><body>
+<main>
+<header><h1>Napier'in Kemikleri</h1>
+<div class="row"><button id="mul">Çarpma</button><button id="div">Bölme</button></div></header>
+<div class="row">
+<label><span id="la"></span><input id="a" inputmode="numeric" autocomplete="off"></label><span id="op"></span>
+<label><span id="lb"></span><input id="b" inputmode="numeric" autocomplete="off"></label>
+<button id="rnd">Rastgele</button><button id="ex">Örnek</button></div>
+<div class="work">
+<div><div class="tray"><svg id="svg" role="group" aria-label="Çubuk tepsisi"></svg></div>
+<div class="box"><p>Kutudan çubuk ekleyin; tepsidekileri sürükleyerek yer değiştirin.</p>
+<div class="set" id="set"></div><div class="row" style="margin-top:8px"><button id="pop">Son çubuğu kaldır</button><button id="clr">Tepsiyi boşalt</button></div></div></div>
+<div class="side"><div class="now"><p id="say" aria-live="polite"></p>
+<div class="row"><button id="first">Başa dön</button><button id="prev">Geri</button><button id="play">Oynat</button><button id="next">İleri</button></div></div>
+<div id="sheet"></div></div>
+</div></main>
+<footer><div>
+<section><h2>Çubuk</h2><p>Her çubuk, tepesindeki rakamın 1'den 9'a katlarını taşır. Çapraz çizginin üstü onlar, altı birler basamağıdır.</p></section>
+<section><h2>Çarpma</h2><p>Çarpanın her rakamı bir satır seçer. Aynı çapraz şeritteki iki rakam toplanır, 10'u aşarsa elde sola geçer.</p></section>
+<section><h2>Bölme</h2><p>Bölen çubuklarla dizilir. Her adımda eldeki sayıya sığan en büyük satır bulunup çıkarılır; satır numarası bölümün rakamıdır.</p></section>
+</div></footer>
+<script>{
+const $=i=>document.getElementById(i),C=60,MAX=8
+const P=['Birler','Onlar','Yüzler','Binler','On binler','Yüz binler','Milyonlar','On milyonlar','Yüz milyonlar']
+const fmt=n=>n.toLocaleString('tr-TR')
+let s={mode:'mul',mul:['425','36'],div:['15300','425'],step:1},steps=[],timer=0
+const rods=()=>s.mode=='mul'?s.mul[0]:s.div[1]
+const setRods=v=>{if(s.mode=='mul')s.mul[0]=v;else s.div[1]=v;s.step=0;stop();render()}
+
+function build(){
+ const [a,b]=s[s.mode],out=[]
+ if(!a||!b)return out
+ if(s.mode=='mul'){
+  const n=a.length,parts=[]
+  ;[...b].reverse().forEach((c,i)=>{
+   const m=+c;let carry=0,got=''
+   if(!m){parts.push('0'.repeat(i+1));out.push({parts:[...parts],i,m,say:`Çarpanın rakamı <b>0</b><small>Satır okunmaz, bu basamağın kısmi çarpımı 0'dır.</small>`});return}
+   for(let p=0;p<=n;p++){
+    const v=[];if(p<n)v.push(+a[n-1-p]*m%10);if(p>0)v.push(Math.floor(+a[n-p]*m/10))
+    const t=v.reduce((x,y)=>x+y,0)+carry,sum=v.join(' + ')+(carry?` + elde ${carry}`:'')
+    const nc=Math.floor(t/10);got=t%10+got
+    out.push({parts:[...parts,got+'0'.repeat(i)],i,m,p,say:`${m}. satır, ${P[p].toLowerCase()}: <b>${sum==t?t:sum+' = '+t}</b><small>${nc?`${t%10} yazılır, elde ${nc} sola geçer.`:p==n&&!t?'En solda 0 kaldı, yazılmaz.':`${t} yazılır.`}${p==n&&i?` Satır ${i} basamak sola kaydırılır.`:''}</small>`})
+    carry=nc
+   }
+   parts.push(String(+got)+'0'.repeat(i))
+  })
+  out.push({parts,done:1,say:`Kısmi çarpımlar toplanır: <b>${fmt(+a*+b)}</b><small>${fmt(+a)} × ${fmt(+b)} = ${fmt(+a*+b)}</small>`})
+ }else{
+  const d=+b,D=+a
+  if(!d)return out
+  let cur=0,q='',log=[]
+  ;[...String(D)].forEach((c,k,all)=>{
+   cur=cur*10+ +c
+   const m=Math.floor(cur/d)
+   if(!m&&!q&&k<all.length-1)return
+   const r=cur-m*d;q+=m;log=[...log,{cur,m,r}]
+   out.push({log,q,m,cur,say:m?`Eldeki sayı ${fmt(cur)}. Sığan en büyük satır <b>${m}</b><small>${fmt(cur)} − ${fmt(m*d)} = ${fmt(r)}. Bölüme ${m} yazılır.</small>`:`Eldeki sayı ${fmt(cur)}. <b>Hiçbir satır sığmıyor</b><small>Bölüme 0 yazılır.</small>`})
+   cur=r
+  })
+  out.push({log,q,done:1,say:`Bölüm <b>${fmt(+q)}</b>, kalan <b>${fmt(cur)}</b><small>${fmt(D)} = ${fmt(d)} × ${fmt(+q)} + ${fmt(cur)}</small>`})
+ }
+ return out
+}
+
+const T=(x,y,z,t,o='')=>`<text x="${x}" y="${y}" font-size="${z}" ${o}>${t}</text>`
+function draw(){
+ const r=rods(),n=r.length,st=steps[s.step]||{},slots=Math.max(5,n),dv=s.mode=='div'
+ const X0=C+10,W=X0+slots*C+(dv?120:0),H=C*10
+ let h=`<g><rect x="1" y="1" width="${C-2}" height="${H-2}" rx="5" fill="#d9b06a"/>${T(C/2,C/2,28,dv?'÷':'×','font-weight="700"')}`
+ for(let m=1;m<10;m++)h+=`<g data-m="${m}">${m==st.m?`<rect x="1" y="${m*C}" width="${C-2}" height="${C}" fill="#ffc53d"/>`:''}<path d="M1 ${m*C}H${C-1}" stroke="#2b1a12"/>${T(C/2,m*C+C/2,30,m,'font-weight="700"')}</g>`
+ h+='</g>'
+ for(let k=n;k<slots;k++)h+=`<rect x="${X0+k*C+4}" y="4" width="${C-8}" height="${H-8}" rx="5" fill="#ffffff0d"/>`
+ ;[...r].forEach((c,k)=>{
+  const x=X0+k*C
+  h+=`<g class="rod" data-k="${k}" tabindex="0" role="button" aria-label="${c} çubuğu, ${k+1}. sıra. Ok tuşlarıyla taşıyın, Delete ile kaldırın."><g transform="translate(${x})"><rect class="edge" x="1" y="1" width="${C-2}" height="${H-2}" rx="5" fill="#f6ead0" stroke="#a88f62"/><path d="M${C-4} 6V${H-6}" stroke="#d3bd90" stroke-width="4"/>${T(C/2,C/2,38,c,'font-weight="700"')}`
+  for(let m=1;m<10;m++){
+   const y=m*C,v=c*m,on=m==st.m,p=n-1-k
+   if(on){h+=`<rect x="1" y="${y}" width="${C-2}" height="${C}" fill="#ffe9ad"/>`
+    if(st.p==p)h+=`<path d="M${C} ${y}V${y+C}H0Z" fill="#ffb21a"/>`
+    if(st.p==p+1)h+=`<path d="M0 ${y+C}V${y}H${C}Z" fill="#ffb21a"/>`}
+   h+=`<path d="M1 ${y}H${C-1}" stroke="#2b1a12" stroke-width="1.4"/><path d="M${C-1} ${y}L1 ${y+C}" stroke="#a3122c" stroke-width="1.2"/>${T(17,y+19,25,Math.floor(v/10))}${T(C-17,y+C-18,25,v%10)}`
+  }
+  h+='</g></g>'
+ })
+ if(dv&&n)for(let m=1;m<10;m++){const on=m==st.m,big=st.cur!=null&&m*+r>st.cur
+  h+=T(W-4,m*C+C/2,Math.min(26,190/(n+1)),m*+r,`style="text-anchor:end;fill:${on?'#ffc53d':'#fff4e2'}" opacity="${big?.45:1}"`)}
+ $('svg').setAttribute('viewBox',`0 0 ${W} ${H}`);$('svg').innerHTML=h
+}
+function sheet(){
+ const st=steps[s.step],[a,b]=s[s.mode];if(!st){$('sheet').hidden=true;return}
+ $('sheet').hidden=false
+ const L=(l,v,c='')=>`<div class="${c}"><span>${l}</span>${v}</div>`
+ if(s.mode=='mul'){
+  const d=[...b].reverse()
+  $('sheet').innerHTML=L('Çarpılan',a)+L('Çarpan','× '+b)+st.parts.map((p,i)=>L(`${d[i]}. satır`.replace('0. satır','0'),p,(i?'':'line ')+(i==st.i?'on':''))).join('')+(st.done?L('Çarpım',fmt(+a*+b),'line sum'):'')
+ }else $('sheet').innerHTML=L('Bölünen',a)+L('Bölen','÷ '+b)+st.log.map((o,i)=>L(o.m?`${o.m}. satır`:'0',`${o.cur} − ${o.m*+b} = ${o.r}`,(i?'':'line ')+(!st.done&&i==st.log.length-1?'on':''))).join('')+L(st.done?'Bölüm':'Bölüm (sürüyor)',st.done?fmt(+st.q):st.q+'…','line sum')
+}
+function render(){
+ steps=build();s.step=Math.max(0,Math.min(s.step,steps.length-1))
+ const m=s.mode=='mul',[a,b]=s[s.mode]
+ $('mul').setAttribute('aria-pressed',m);$('div').setAttribute('aria-pressed',!m)
+ $('la').textContent=m?'Çarpılan (çubuklar)':'Bölünen';$('lb').textContent=m?'Çarpan (satırlar)':'Bölen (çubuklar)';$('op').textContent=m?'×':'÷'
+ $('a').maxLength=m?MAX:12;$('b').maxLength=m?6:MAX
+ if($('a').value!=a)$('a').value=a;if($('b').value!=b)$('b').value=b
+ $('say').innerHTML=steps.length?steps[s.step].say:!m&&b&&!+b?'Sıfıra bölünemez.<small>Tepsiye sıfırdan farklı bir çubuk ekleyin.</small>':'Başlamak için iki sayıyı da girin.'
+ const end=s.step>=steps.length-1
+ $('prev').disabled=$('first').disabled=!s.step;$('next').disabled=end;$('play').disabled=!steps.length
+ $('play').textContent=timer?'Duraklat':'Oynat'
+ $('pop').disabled=$('clr').disabled=!rods();for(const e of $('set').children)e.disabled=rods().length>=MAX
+ draw();sheet()
+ try{localStorage.setItem('napier',JSON.stringify(s))}catch{}
+ window.claude?.hot?.snapshot?.(()=>s)
+}
+function stop(){clearInterval(timer);timer=0}
+const go=i=>{stop();s.step=i;render()}
+$('set').innerHTML=[...'0123456789'].map(d=>`<button data-d="${d}" aria-label="${d} çubuğunu ekle">${d}</button>`).join('')
+$('set').onclick=e=>{const d=e.target.dataset.d;if(d&&rods().length<MAX)setRods(rods()+d)}
+$('pop').onclick=()=>setRods(rods().slice(0,-1));$('clr').onclick=()=>setRods('')
+for(const m of['mul','div'])$(m).onclick=()=>{s.mode=m;go(0)}
+;['a','b'].forEach((id,i)=>$(id).oninput=e=>{const v=e.target.value.replace(/\D/g,'').slice(0,e.target.maxLength);e.target.value=v;s[s.mode][i]=v;go(0)})
+const R=n=>String(Math.floor(10**(n-1)+Math.random()*9*10**(n-1)))
+$('rnd').onclick=()=>{s[s.mode]=s.mode=='mul'?[R(4),R(2)]:[R(6),R(3)];go(0)}
+$('ex').onclick=()=>{s[s.mode]=s.mode=='mul'?['425','36']:['15300','425'];go(0)}
+$('first').onclick=()=>go(0);$('prev').onclick=()=>go(s.step-1);$('next').onclick=()=>go(s.step+1)
+$('play').onclick=()=>{if(timer){stop();render();return}
+ if(s.step>=steps.length-1)s.step=0
+ timer=setInterval(()=>{s.step++;if(s.step>=steps.length-1)stop();render()},1800);render()}
+const move=(k,j)=>{const r=[...rods()];j=Math.max(0,Math.min(r.length-1,j));if(j==k)return;r.splice(j,0,r.splice(k,1)[0]);setRods(r.join(''));$('svg').querySelector(`[data-k="${j}"]`)?.focus({preventScroll:true})}
+let drag=null
+$('svg').onpointerdown=e=>{const g=e.target.closest('.rod');if(!g||e.button)return;stop();$('play').textContent='Oynat'
+ drag={g,k:+g.dataset.k,x:e.clientX,z:1/$('svg').getScreenCTM().a,d:0};$('svg').setPointerCapture(e.pointerId)}
+$('svg').onpointermove=e=>{if(!drag)return;drag.d=(e.clientX-drag.x)*drag.z
+ if(Math.abs(drag.d)>4&&drag.g.nextSibling?.classList?.contains('rod')&&!drag.up){drag.up=1;$('svg').append(drag.g)}
+ drag.g.setAttribute('transform',`translate(${drag.d} -4)`)}
+$('svg').onpointerup=()=>{if(!drag)return;const{k,d}=drag;drag=null;const j=k+Math.round(d/C);draw();move(k,j)}
+$('svg').onpointercancel=()=>{drag=null;draw()}
+$('svg').onkeydown=e=>{const g=e.target.closest('.rod');if(!g)return;const k=+g.dataset.k
+ if(e.key=='ArrowLeft'||e.key=='ArrowRight'){e.preventDefault();move(k,k+(e.key=='ArrowLeft'?-1:1))}
+ if(e.key=='Delete'||e.key=='Backspace'){e.preventDefault();setRods(rods().slice(0,k)+rods().slice(k+1));($('svg').querySelector(`[data-k="${Math.max(0,k-1)}"]`)||$('a')).focus({preventScroll:true})}}
+const ok=d=>d&&['mul','div'].includes(d.mode)&&[d.mul,d.div].every(p=>Array.isArray(p)&&p.length==2&&p.every(v=>/^\d{0,12}$/.test(v)))
+const start=d=>{let l;try{l=JSON.parse(localStorage.getItem('napier'))}catch{}
+ const v=ok(d)?d:ok(l)?l:null;if(v)s={mode:v.mode,mul:v.mul,div:v.div,step:v.step|0};render()}
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data)
+}</script></body></html>
