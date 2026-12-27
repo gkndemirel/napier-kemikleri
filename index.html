@@ -53,7 +53,7 @@ footer h2{margin-bottom:8px}
 window.onerror = function (m, u, l, c) {
   var p = document.getElementById('err')
   p.style.display = 'block'
-  p.textContent = 'Sayfa bu tarayıcıda açılamadı (sürüm 3): ' + m + ' [' + l + ':' + c + '] ' + navigator.userAgent
+  p.textContent = 'Sayfa bu tarayıcıda açılamadı (sürüm 4): ' + m + ' [' + l + ':' + c + '] ' + navigator.userAgent
 }
 </script>
 <main>
@@ -76,14 +76,16 @@ window.onerror = function (m, u, l, c) {
 <section><h2>Çarpma</h2><p>Çarpanın her rakamı bir satır seçer. Aynı çapraz şeritteki iki rakam toplanır, 10'u aşarsa elde sola geçer.</p></section>
 <section><h2>Bölme</h2><p>Bölen çubuklarla dizilir. Her adımda eldeki sayıya sığan en büyük satır bulunup çıkarılır; satır numarası bölümün rakamıdır.</p></section>
 <p id="off" style="grid-column:1/-1;font-size:15px;color:var(--soft)" hidden>Çevrimdışı kullanıma hazır: bu sayfa artık internet olmadan da açılır.</p>
-<p style="grid-column:1/-1;font-size:14px;color:var(--soft)">Sürüm 3</p>
+<p style="grid-column:1/-1;font-size:14px;color:var(--soft)">Sürüm 4</p>
 </div></footer>
-<script>{
+<script>
+// Blok { } yerine işlev: iOS 12 Safari'de bloktaki function, bloktaki let/const'u göremiyor.
+;(function(){
 const $=i=>document.getElementById(i),C=60,MAX=8
 const P=['Birler','Onlar','Yüzler','Binler','On binler','Yüz binler','Milyonlar','On milyonlar','Yüz milyonlar']
 const fmt=n=>n.toLocaleString('tr-TR')
 const hot=window.claude&&window.claude.hot
-let s={mode:'mul',mul:['425','36'],div:['15300','425'],step:1},steps=[],timer=0
+var s={mode:'mul',mul:['425','36'],div:['15300','425'],step:1},steps=[],timer=0
 const rods=()=>s.mode=='mul'?s.mul[0]:s.div[1]
 const setRods=v=>{if(s.mode=='mul')s.mul[0]=v;else s.div[1]=v;s.step=0;stop();render()}
 
@@ -186,7 +188,7 @@ $('play').onclick=()=>{if(timer){stop();render();return}
  if(s.step>=steps.length-1)s.step=0
  timer=setInterval(()=>{s.step++;if(s.step>=steps.length-1)stop();render()},1800);render()}
 const move=(k,j)=>{const r=[...rods()];j=Math.max(0,Math.min(r.length-1,j));if(j==k)return;r.splice(j,0,r.splice(k,1)[0]);setRods(r.join(''));const g=$('svg').querySelector(`[data-k="${j}"]`);if(g&&g.focus)g.focus({preventScroll:true})}
-let drag=null
+var drag=null
 const grab=(t,x)=>{const g=t.closest('.rod');if(!g)return false;stop();$('play').textContent='Oynat'
  drag={g,k:+g.dataset.k,x,z:1/$('svg').getScreenCTM().a,d:0};return true}
 const slide=x=>{drag.d=(x-drag.x)*drag.z
@@ -218,4 +220,5 @@ if('serviceWorker' in navigator&&/^(https:\/\/[^/]+\.github\.io|http:\/\/(localh
  navigator.serviceWorker.register('sw.js').catch(()=>{})
  navigator.serviceWorker.ready.then(()=>{$('off').hidden=false})
 }
-}</script></body></html>
+})()
+</script></body></html>
