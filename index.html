@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#3f0f18"><meta name="apple-mobile-web-app-title" content="Napier">
 <link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:dark;--bg:light-dark(#6d1a27,#3f0f18);--deep:#2c0a11;--ink:#fff4e2;--soft:#f0cfc0;--bone:#f6ead0;--cut:#2b1a12;--gold:#ffc53d}
+:root{color-scheme:dark;--bg:#6d1a27;--deep:#2c0a11;--ink:#fff4e2;--soft:#f0cfc0;--bone:#f6ead0;--cut:#2b1a12;--gold:#ffc53d}
 :root[data-theme=light]{--bg:#6d1a27}:root[data-theme=dark]{--bg:#3f0f18}
 @media(prefers-color-scheme:light){:root:not([data-theme]){--bg:#6d1a27}}
 @media(prefers-color-scheme:dark){:root:not([data-theme]){--bg:#3f0f18}}
@@ -15,22 +15,22 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans",Candara,sans-serif;font-variant-numeric:lining-nums tabular-nums}
 main,footer>div{max-width:1120px;margin:auto;padding:24px max(16px,3vw)}
 h1,h2{font-family:Alegreya,Georgia,serif;line-height:1.05;margin:0}
-h1{font-size:clamp(32px,5vw,46px)}h2{font-size:26px}p{margin:0}
+h1{font-size:40px;font-size:clamp(32px,5vw,46px)}h2{font-size:26px}p{margin:0}
 button,input{font:inherit;color:inherit;min-height:44px;border-radius:6px;border:1px solid #ffffff55;background:#0000}
 button{padding:0 14px;cursor:pointer}button:hover{background:#ffffff1c}button:disabled{opacity:.4;cursor:default}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 [aria-pressed=true],#next{background:var(--gold);color:var(--cut);border-color:var(--gold);font-weight:700}
 #next:hover{background:#ffd566}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
-header{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;margin-bottom:18px}
+.row{display:flex;flex-wrap:wrap;align-items:flex-end;margin:-4px}.row>*{margin:4px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:18px}
 label{display:grid;font-size:15px;color:var(--soft);flex:1 1 110px;max-width:220px}
 input{width:100%;padding:0 12px;font-size:26px;font-weight:700;color:var(--ink);background:var(--deep)}
-#op{font-size:30px;line-height:44px}
+#op{font-size:30px;line-height:44px}h1{margin-right:24px}header .row{margin-top:4px}
 .work{display:grid;gap:20px;margin-top:18px}
-@media(min-width:680px){.work{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}.tray svg{max-height:max(420px,calc(100vh - 220px))}.side{position:sticky;top:12px}}
+@media(min-width:680px){.work{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}.tray svg{max-height:max(420px,calc(100vh - 220px))}.side{position:-webkit-sticky;position:sticky;top:12px}}
 .tray{background:var(--deep);border-radius:10px;padding:12px;box-shadow:inset 0 5px 0 #0006}
 .tray svg{display:block;width:100%;max-width:600px;margin:auto;user-select:none;-webkit-user-select:none}
-svg text{font-family:Alegreya,Georgia,serif;font-variant-numeric:lining-nums;fill:var(--cut);text-anchor:middle;dominant-baseline:central}
+svg text{font-family:Alegreya,Georgia,serif;font-variant-numeric:lining-nums;fill:var(--cut);text-anchor:middle}
 .rod{cursor:grab;touch-action:pan-y}.rod:focus{outline:0}.rod:focus-visible .edge{stroke:var(--gold);stroke-width:4}
 .box{margin-top:12px}.box p{font-size:15px;color:var(--soft);margin-bottom:6px}
 .box .set{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
@@ -40,12 +40,12 @@ svg text{font-family:Alegreya,Georgia,serif;font-variant-numeric:lining-nums;fil
 #say{font-size:21px;line-height:1.3;min-height:5.2em}#say b{color:var(--gold)}#say small{display:block;font-size:16px;color:var(--soft)}
 .now .row button{flex:1 1 auto}
 #sheet{margin-top:14px;background:var(--bone);color:var(--cut);padding:16px 20px;border-radius:4px;font:500 24px/1.4 Alegreya,Georgia,serif;font-variant-numeric:lining-nums tabular-nums;overflow-x:auto}
-#sheet div{display:flex;justify-content:space-between;gap:16px;white-space:nowrap}
-#sheet span{font:15px/2.2 "Alegreya Sans",sans-serif;color:#6b4a35}
+#sheet div{display:flex;justify-content:space-between;white-space:nowrap}
+#sheet span{margin-right:16px;font:15px/2.2 "Alegreya Sans",sans-serif;color:#6b4a35}
 #sheet .on{color:#a3122c}#sheet .line{border-top:2px solid var(--cut)}#sheet .sum{font-size:34px;font-weight:700}
 footer{background:var(--deep)}footer>div{display:grid;gap:20px 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 footer h2{margin-bottom:8px}
-@media(max-width:679px){.now{position:sticky;bottom:0}#say{font-size:18px;min-height:3.8em}.side{display:contents}#sheet{margin:0}}
+@media(max-width:679px){.now{position:-webkit-sticky;position:sticky;bottom:0}#say{font-size:18px;min-height:3.8em}.side{display:contents}#sheet{margin:0}}
 </style></head><body>
 <main>
 <header><h1>Napier'in Kemikleri</h1>
@@ -57,7 +57,7 @@ footer h2{margin-bottom:8px}
 <div class="work">
 <div><div class="tray"><svg id="svg" role="group" aria-label="Çubuk tepsisi"></svg></div>
 <div class="box"><p>Kutudan çubuk ekleyin; tepsidekileri sürükleyerek yer değiştirin.</p>
-<div class="set" id="set"></div><div class="row" style="margin-top:8px"><button id="pop">Son çubuğu kaldır</button><button id="clr">Tepsiyi boşalt</button></div></div></div>
+<div class="set" id="set"></div><div class="row" style="margin-top:4px"><button id="pop">Son çubuğu kaldır</button><button id="clr">Tepsiyi boşalt</button></div></div></div>
 <div class="side"><div class="now"><p id="say" aria-live="polite"></p>
 <div class="row"><button id="first">Başa dön</button><button id="prev">Geri</button><button id="play">Oynat</button><button id="next">İleri</button></div></div>
 <div id="sheet"></div></div>
@@ -72,6 +72,7 @@ footer h2{margin-bottom:8px}
 const $=i=>document.getElementById(i),C=60,MAX=8
 const P=['Birler','Onlar','Yüzler','Binler','On binler','Yüz binler','Milyonlar','On milyonlar','Yüz milyonlar']
 const fmt=n=>n.toLocaleString('tr-TR')
+const hot=window.claude&&window.claude.hot
 let s={mode:'mul',mul:['425','36'],div:['15300','425'],step:1},steps=[],timer=0
 const rods=()=>s.mode=='mul'?s.mul[0]:s.div[1]
 const setRods=v=>{if(s.mode=='mul')s.mul[0]=v;else s.div[1]=v;s.step=0;stop();render()}
@@ -111,7 +112,7 @@ function build(){
  return out
 }
 
-const T=(x,y,z,t,o='')=>`<text x="${x}" y="${y}" font-size="${z}" ${o}>${t}</text>`
+const T=(x,y,z,t,o='')=>`<text x="${x}" y="${y}" dy=".33em" font-size="${z}" ${o}>${t}</text>`
 function draw(){
  const r=rods(),n=r.length,st=steps[s.step]||{},slots=Math.max(5,n),dv=s.mode=='div'
  const X0=C+10,W=X0+slots*C+(dv?120:0),H=C*10
@@ -157,8 +158,8 @@ function render(){
  $('play').textContent=timer?'Duraklat':'Oynat'
  $('pop').disabled=$('clr').disabled=!rods();for(const e of $('set').children)e.disabled=rods().length>=MAX
  draw();sheet()
- try{localStorage.setItem('napier',JSON.stringify(s))}catch{}
- window.claude?.hot?.snapshot?.(()=>s)
+ try{localStorage.setItem('napier',JSON.stringify(s))}catch(e){}
+ if(hot&&hot.snapshot)hot.snapshot(()=>s)
 }
 function stop(){clearInterval(timer);timer=0}
 const go=i=>{stop();s.step=i;render()}
@@ -174,22 +175,35 @@ $('first').onclick=()=>go(0);$('prev').onclick=()=>go(s.step-1);$('next').onclic
 $('play').onclick=()=>{if(timer){stop();render();return}
  if(s.step>=steps.length-1)s.step=0
  timer=setInterval(()=>{s.step++;if(s.step>=steps.length-1)stop();render()},1800);render()}
-const move=(k,j)=>{const r=[...rods()];j=Math.max(0,Math.min(r.length-1,j));if(j==k)return;r.splice(j,0,r.splice(k,1)[0]);setRods(r.join(''));$('svg').querySelector(`[data-k="${j}"]`)?.focus({preventScroll:true})}
+const move=(k,j)=>{const r=[...rods()];j=Math.max(0,Math.min(r.length-1,j));if(j==k)return;r.splice(j,0,r.splice(k,1)[0]);setRods(r.join(''));const g=$('svg').querySelector(`[data-k="${j}"]`);if(g&&g.focus)g.focus({preventScroll:true})}
 let drag=null
-$('svg').onpointerdown=e=>{const g=e.target.closest('.rod');if(!g||e.button)return;stop();$('play').textContent='Oynat'
- drag={g,k:+g.dataset.k,x:e.clientX,z:1/$('svg').getScreenCTM().a,d:0};$('svg').setPointerCapture(e.pointerId)}
-$('svg').onpointermove=e=>{if(!drag)return;drag.d=(e.clientX-drag.x)*drag.z
- if(Math.abs(drag.d)>4&&drag.g.nextSibling?.classList?.contains('rod')&&!drag.up){drag.up=1;$('svg').append(drag.g)}
+const grab=(t,x)=>{const g=t.closest('.rod');if(!g)return false;stop();$('play').textContent='Oynat'
+ drag={g,k:+g.dataset.k,x,z:1/$('svg').getScreenCTM().a,d:0};return true}
+const slide=x=>{drag.d=(x-drag.x)*drag.z
+ const nx=drag.g.nextElementSibling
+ if(Math.abs(drag.d)>4&&nx&&nx.classList.contains('rod')&&!drag.up&&window.PointerEvent){drag.up=1;$('svg').appendChild(drag.g)}
  drag.g.setAttribute('transform',`translate(${drag.d} -4)`)}
-$('svg').onpointerup=()=>{if(!drag)return;const{k,d}=drag;drag=null;const j=k+Math.round(d/C);draw();move(k,j)}
-$('svg').onpointercancel=()=>{drag=null;draw()}
+const drop=()=>{if(!drag)return;const{k,d}=drag;drag=null;const j=k+Math.round(d/C);draw();move(k,j)}
+const cancel=()=>{if(drag){drag=null;draw()}}
+if(window.PointerEvent){
+ $('svg').onpointerdown=e=>{if(!e.button&&grab(e.target,e.clientX))$('svg').setPointerCapture(e.pointerId)}
+ $('svg').onpointermove=e=>{if(drag)slide(e.clientX)}
+ $('svg').onpointerup=drop;$('svg').onpointercancel=cancel
+}else{ // iOS 12 ve öncesi: yalnızca dokunma olayları var
+ let y0=0,side=0
+ $('svg').addEventListener('touchstart',e=>{if(e.touches.length>1)return cancel();y0=e.touches[0].clientY;side=0;grab(e.target,e.touches[0].clientX)},{passive:true})
+ $('svg').addEventListener('touchmove',e=>{if(!drag)return;const p=e.touches[0],dx=Math.abs(p.clientX-drag.x),dy=Math.abs(p.clientY-y0)
+  if(!side){if(dx<6&&dy<6)return;if(dy>dx)return cancel();side=1}
+  e.preventDefault();slide(p.clientX)},{passive:false})
+ $('svg').addEventListener('touchend',drop);$('svg').addEventListener('touchcancel',cancel)
+}
 $('svg').onkeydown=e=>{const g=e.target.closest('.rod');if(!g)return;const k=+g.dataset.k
  if(e.key=='ArrowLeft'||e.key=='ArrowRight'){e.preventDefault();move(k,k+(e.key=='ArrowLeft'?-1:1))}
  if(e.key=='Delete'||e.key=='Backspace'){e.preventDefault();setRods(rods().slice(0,k)+rods().slice(k+1));($('svg').querySelector(`[data-k="${Math.max(0,k-1)}"]`)||$('a')).focus({preventScroll:true})}}
 const ok=d=>d&&['mul','div'].includes(d.mode)&&[d.mul,d.div].every(p=>Array.isArray(p)&&p.length==2&&p.every(v=>/^\d{0,12}$/.test(v)))
-const start=d=>{let l;try{l=JSON.parse(localStorage.getItem('napier'))}catch{}
+const start=d=>{let l;try{l=JSON.parse(localStorage.getItem('napier'))}catch(e){}
  const v=ok(d)?d:ok(l)?l:null;if(v)s={mode:v.mode,mul:v.mul,div:v.div,step:v.step|0};render()}
-if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data)
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data)
 if('serviceWorker' in navigator&&/^(https:\/\/[^/]+\.github\.io|http:\/\/(localhost|127\.0\.0\.1))/.test(location.origin)){
  navigator.serviceWorker.register('sw.js').catch(()=>{})
  navigator.serviceWorker.ready.then(()=>{$('off').hidden=false})

@@ -1,6 +1,6 @@
 // Çevrimdışı çalışma: sayfa ve yazı tipleri ilk açılışta saklanır.
 // Sayfa önce internetten istenir (güncel kalsın), olmazsa saklanan kopya açılır.
-const CACHE = 'napier-v1'
+const CACHE = 'napier-v2'
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-512.png']
 const FONTS = 'https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap'
 
@@ -9,8 +9,8 @@ async function saveFonts(cache) {
   if (!res.ok) return
   const css = await res.clone().text()
   await cache.put(FONTS, res)
-  const urls = [...new Set([...css.matchAll(/url\((https:\/\/fonts\.gstatic\.com\/[^)]+)\)/g)].map(m => m[1]))]
-  await Promise.allSettled(urls.map(u => cache.add(new Request(u, { mode: 'cors' }))))
+  const urls = [...new Set(css.match(/https:\/\/fonts\.gstatic\.com\/[^)'"]+/g) || [])]
+  await Promise.all(urls.map(u => cache.add(new Request(u, { mode: 'cors' })).catch(() => {})))
 }
 
 self.addEventListener('install', e => e.waitUntil((async () => {
@@ -33,7 +33,7 @@ async function page(req) {
     if (!res.ok) throw new Error(res.status)
     await cache.put('./index.html', res.clone())
     return res
-  } catch {
+  } catch (err) {
     return (await cache.match('./index.html')) || Response.error()
   } finally { clearTimeout(timer) }
 }
