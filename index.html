@@ -47,6 +47,15 @@ footer{background:var(--deep)}footer>div{display:grid;gap:20px 36px;grid-templat
 footer h2{margin-bottom:8px}
 @media(max-width:679px){.now{position:-webkit-sticky;position:sticky;bottom:0}#say{font-size:18px;min-height:3.8em}.side{display:contents}#sheet{margin:0}}
 </style></head><body>
+<p id="err" style="display:none;margin:0;padding:12px 16px;background:#fff;color:#a3122c;font:16px sans-serif"></p>
+<script>
+// En eski tarayıcının da anlayacağı sözdizimi: ana program açılmazsa nedenini ekranda gösterir.
+window.onerror = function (m, u, l, c) {
+  var p = document.getElementById('err')
+  p.style.display = 'block'
+  p.textContent = 'Sayfa bu tarayıcıda açılamadı (sürüm 3): ' + m + ' [' + l + ':' + c + '] ' + navigator.userAgent
+}
+</script>
 <main>
 <header><h1>Napier'in Kemikleri</h1>
 <div class="row"><button id="mul">Çarpma</button><button id="div">Bölme</button></div></header>
@@ -67,6 +76,7 @@ footer h2{margin-bottom:8px}
 <section><h2>Çarpma</h2><p>Çarpanın her rakamı bir satır seçer. Aynı çapraz şeritteki iki rakam toplanır, 10'u aşarsa elde sola geçer.</p></section>
 <section><h2>Bölme</h2><p>Bölen çubuklarla dizilir. Her adımda eldeki sayıya sığan en büyük satır bulunup çıkarılır; satır numarası bölümün rakamıdır.</p></section>
 <p id="off" style="grid-column:1/-1;font-size:15px;color:var(--soft)" hidden>Çevrimdışı kullanıma hazır: bu sayfa artık internet olmadan da açılır.</p>
+<p style="grid-column:1/-1;font-size:14px;color:var(--soft)">Sürüm 3</p>
 </div></footer>
 <script>{
 const $=i=>document.getElementById(i),C=60,MAX=8
